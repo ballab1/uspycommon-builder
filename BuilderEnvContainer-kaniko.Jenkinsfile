@@ -3,7 +3,7 @@
 pipeline {
     agent {
         kubernetes {
-            cloud 'Kubernetes-dev'
+            cloud projectCloud()
             defaultContainer 'jnlp'
             yamlFile 'containerBuildPod.yaml'
             showRawYaml(false)
@@ -20,7 +20,7 @@ pipeline {
         stage('Configure Environment') {
             steps {
                 container('jnlp') {
-                    sh './build.sh -e'
+                    sh './invoke.sh create_env'
                 }
             }
         }
@@ -28,7 +28,7 @@ pipeline {
         stage('Build Container') {
             steps {
                 container('kaniko') {
-                    sh './kaniko.sh'
+                    sh './invoke.sh kaniko'
                 }
             }
         }

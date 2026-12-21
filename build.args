@@ -1,0 +1,46 @@
+docker run   \
+  --rm  \
+  --volume '/home/bobb/GIT/drp-uspycommon/builder:/home/bobb/GIT/drp-uspycommon/builder'  \
+  --user '0:'  \
+  'registry.ubuntu.home/gcr.io/kaniko-project/executor:v1.24.0.debug'  \
+  --build-arg 'BASE_TAG=3.15.3-alpine3.24'  \
+  --build-arg 'CONTAINER_BUILD_HOST=s3.ubuntu.home'  \
+  --build-arg 'CONTAINER_BUILD_TIME=2026-12-21\T01:46:42.730132928\Z'  \
+  --build-arg 'CONTAINER_FINGERPRINT=<.. TBD: calculate from git tree and ENV ..>'  \
+  --build-arg 'CONTAINER_GIT_COMMIT=0f888eaf3ba22326bfd89b0cc49a164ca74f88b1'  \
+  --build-arg 'CONTAINER_GIT_REFS=HEAD -> main, origin/main, origin/HEAD'  \
+  --build-arg 'CONTAINER_GIT_URL=https://github.com/ballab1/uspycommon-builder'  \
+  --build-arg 'CONTAINER_NAME=python/3.15.3-alpine3.24'  \
+  --build-arg 'CONTAINER_ORIGIN=0f888ea-dirty'  \
+  --build-arg 'CONTAINER_OS=alpine'  \
+  --build-arg 'CONTAINER_TAG=0f888eaf'  \
+  --build-arg 'DEV_TEAM='  \
+  --build-arg 'DOCKER_LOG_DIR=/var/log'  \
+  --build-arg 'DOCKER_REGISTRY=registry.ubuntu.home/'  \
+  --build-arg 'FROM_BASE=registry.ubuntu.home/docker.io/python:3.15.3-alpine3.24'  \
+  --build-arg 'CONTAINER_PARENT=registry.ubuntu.home/docker.io/python:3.15.3-alpine3.24'  \
+  --build-arg 'HOST_IPS=10.3.1.10 172.18.0.1 172.17.0.1 172.31.1.1 fe80::b032:6ff:fe31:10c6 fe80::e43e:39ff:fe75:9564 fe80::b4d7:88ff:fe0e:c2ed fe80::34a9:58ff:fedd:a37d fe80::64bf:88ff:fe4d:37b fe80::80c5:1aff:fe31:9f0 fe80::48f5:d7ff:fe7e:9a2'  \
+  --build-arg 'OS_VERSION=3.24'  \
+  --build-arg 'PIP_VERSION=26.3.1'  \
+  --build-arg 'PYTHON_VERSION=3.15.3'  \
+  --build-arg 'TARGET=registry.ubuntu.home/alpine/python/3.15.3-alpine3.24:0f888eaf'  \
+  --build-arg 'WORK_DIR=/usr/local/service'  \
+  --cache=false  \
+  --insecure  \
+  --skip-tls-verify  \
+  --verbosity info  \
+  --context 'dir:///home/bobb/GIT/drp-uspycommon/builder'  \
+  --destination 'registry.ubuntu.home/alpine/python/3.15.3-alpine3.24:0f888eaf'  \
+  --dockerfile './Dockerfile'  \
+  --insecure  \
+  --insecure-pull  \
+  --label 'container.build.time=2026-12-21\T01:46:42.730132928\Z'  \
+  --label 'container.fingerprint=<.. TBD: calculate from git tree and ENV ..>'  \
+  --label 'container.git.commit=0f888eaf3ba22326bfd89b0cc49a164ca74f88b1'  \
+  --label 'container.git.refs=HEAD -> main, origin/main, origin/HEAD'  \
+  --label 'container.git.url=https://github.com/ballab1/uspycommon-builder'  \
+  --label 'container.origin=0f888ea-dirty'  \
+  --label 'container.original.name=python/3.15.3-alpine3.24'  \
+  --label 'container.os=alpine'  \
+  --label 'container.parent=registry.ubuntu.home/docker.io/python:3.15.3-alpine3.24'  \
+  --label 'container.build.host=s3.ubuntu.home' 
