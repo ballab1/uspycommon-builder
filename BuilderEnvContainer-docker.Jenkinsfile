@@ -6,7 +6,7 @@ pipeline {
 
     environment {
         DOCKER_IMAGE = 'registry.ubuntu.home/alpine/python/3.13.2'
-        DOCKER_REGISTRY = 'registry.ubuntu.home'  // e.g., index.docker.io or registry.example.com
+        DOCKER_REGISTRY = 'registry.ubuntu.home'
         DOCKER_CREDENTIALS_ID = '1a69cdbb-be20-4bde-b30a-87ef9b2db969'
     }
 
@@ -14,8 +14,8 @@ pipeline {
         stage('Build Image') {
             steps {
                 script {
-                    env.DOCKER_TAG = getTag()
-                    docker.build("${DOCKER_IMAGE}:${DOCKER_TAG}", 'ci')
+                    env.DOCKER_TAG = getLatest()
+                    docker.build("${DOCKER_IMAGE}:${DOCKER_TAG}")
                 }
             }
         }

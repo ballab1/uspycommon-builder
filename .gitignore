@@ -15,5 +15,6 @@ coverage.xml
 unittest.xml
 **/*.egg-info/**
 **/.env
+**/*.bak
 logs*
 kaniko.args
