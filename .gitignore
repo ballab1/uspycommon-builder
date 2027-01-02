@@ -1,3 +1,13 @@
+archive
+**/.secret.json
+**/*.args
+**/*.log
+**/.env
+**/*.bak
+**/logs*
+**/DOCKER_SECRET
+**/kaniko_agent.yml
+
 dist
 __pycache__
 drp_package_uspycommon.egg-info
@@ -14,7 +24,3 @@ venv/**
 coverage.xml
 unittest.xml
 **/*.egg-info/**
-**/.env
-**/*.bak
-logs*
-kaniko.args

@@ -1,6 +1,6 @@
 
 services:
-    python:
+    container:
         env_file: .env
         build:
             args:
@@ -13,8 +13,7 @@ services:
                 PIP_VERSION: "${PIP_VERSION:?}"
                 PYTHON_VERSION: "${PYTHON_VERSION:?}"
                 USER_ID: '1000'
-                GID: 'users'
-                WORK_DIR: '/app'
+                WORK_DIR: "${WORK_DIR:?}"
             context: .
             dockerfile: Dockerfile
             labels:
@@ -30,4 +29,3 @@ services:
                 container.parent: "${CONTAINER_PARENT:?}"
                 container.tag: "${CONTAINER_TAG:?}"
         image: "${TARGET:?}"
-        hostname: python
