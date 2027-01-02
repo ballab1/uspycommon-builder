@@ -1,0 +1,51 @@
+@Library('jenkins-sharedlibs')_
+
+
+pipeline {
+    agent { label 'docker' }
+
+    environment {
+        DOCKER_CREDENTIALS_ID = '1a69cdbb-be20-4bde-b30a-87ef9b2db969'
+        INVOKE = '/home/bobb/.bin/utilities/invoke.sh '
+    }
+
+    options {
+        buildDiscarder(logRotator(numToKeepStr: '5', daysToKeepStr: '10'))
+        timestamps()
+        timeout(activity: true, time: 30, unit: 'MINUTES')
+        ansiColor('xterm')
+    }
+
+    stages {
+        stage('Build Image') {
+            steps {
+                script {
+                    sh env.INVOKE + 'create_env'
+                    envParamsFrom('.env', [ 'DOCKER_REGISTRY', 'TARGET' ])
+                    docker.build(env.TARGET, '.')
+                    echo "DOCKER_REGISTRY: ${env.DOCKER_REGISTRY},  DOCKER_IMAGE: ${env.TARGET}"
+                }
+            }
+        }
+
+        stage('Push Image') {
+            steps {
+                script {
+                    def image = docker.image(env.TARGET)
+                    docker.withRegistry("https://${env.DOCKER_REGISTRY}", env.DOCKER_CREDENTIALS_ID) {
+                        image.push()
+                    }
+                }
+            }
+        }
+    }
+
+    post {
+        always {
+            kafkaBuildReporter()
+        }
+        cleanup {
+            deleteDir()
+        }
+    }
+}
